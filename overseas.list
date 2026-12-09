@@ -1,0 +1,12 @@
+# quanlight overseas
+# rules: 10
+host-suffix, doubleclick.net, overseas
+host-suffix, google-analytics.com, overseas
+host-suffix, google.com, overseas
+host-suffix, googleapis.com, overseas
+host-suffix, googletagmanager.com, overseas
+host-suffix, gstatic.com, overseas
+host-suffix, gvt1.com, overseas
+host-suffix, gvt2.com, overseas
+host-suffix, push.apple.com, overseas
+host-suffix, recaptcha.net, overseas
