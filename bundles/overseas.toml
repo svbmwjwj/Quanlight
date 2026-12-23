@@ -1,0 +1,69 @@
+name = "overseas"
+description = "Overseas services that would otherwise connect directly from mainland, forced through the proxy ahead of the direct list"
+order = 10
+
+# 境外服务在大陆有节点或被境内 DNS 解析到大陆缓存时，会落进 china.list 而直连；
+# 这里的规则排在直连列表之前，强制走代理（D-008、D-027、D-030）。
+
+[[rule]]
+type = "host-suffix"
+value = "push.apple.com"
+source = "manual"
+reason = "Apple uses this subzone only for push; Telegram and similar apps lose notifications when it goes direct (D-008, D-027)"
+
+# Google：境内 DNS 把这些域名解析到大陆缓存节点；Chrome 按拉取 variations 配置时的出口 IP 定地区，
+# 直连会把地区定成 cn，Gemini in Chrome 随之不可用（D-030）。
+
+[[rule]]
+type = "host-suffix"
+value = "google.com"
+source = "manual"
+reason = "Core Google domains; dl.google.com resolves to a mainland cache (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "googleapis.com"
+source = "manual"
+reason = "clientservices and update subdomains resolve to mainland caches; Chrome sets its country from the variations request (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "gstatic.com"
+source = "manual"
+reason = "Resolves to mainland caches (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "gvt1.com"
+source = "manual"
+reason = "Chrome component and update downloads; resolves to mainland caches (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "gvt2.com"
+source = "manual"
+reason = "Chrome network beacons; resolves to mainland caches (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "google-analytics.com"
+source = "manual"
+reason = "Resolves to mainland caches (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "googletagmanager.com"
+source = "manual"
+reason = "Resolves to mainland caches (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "doubleclick.net"
+source = "manual"
+reason = "Resolves to mainland caches (D-030)"
+
+[[rule]]
+type = "host-suffix"
+value = "recaptcha.net"
+source = "manual"
+reason = "Resolves to mainland caches (D-030)"
